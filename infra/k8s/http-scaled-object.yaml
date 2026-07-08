@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: brilliant-pare-4733666952-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-dc2d33-coll-1f5186bf5a2c4a27827116407a8f725b/ # e.g. /infallible-naveen-... brilliant-pare-4733666952/
+  scaleTargetRef:
+    name: brilliant-pare-4733666952-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: brilliant-pare-4733666952-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
